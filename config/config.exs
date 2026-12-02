@@ -74,7 +74,7 @@ config :spark,
 config :dgs,
   ecto_repos: [Dgs.Repo],
   generators: [timestamp_type: :utc_datetime],
-  ash_domains: [Dgs.Accounts]
+  ash_domains: [Dgs.People, Dgs.Accounts]
 
 # Configure the endpoint
 config :dgs, DgsWeb.Endpoint,

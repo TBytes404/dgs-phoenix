@@ -110,7 +110,7 @@ defmodule DgsWeb.Components.TableContent do
       id={@id}
       phx-mounted={@animated && JS.add_class("scroll-smooth", to: "html")}
       role="navigation"
-      aria-labelledby={@title && @id && "#{@id}-title"}
+      aria-labelledby={@id && "#{@id}-title"}
       class={[
         color_variant(@variant, @color),
         padding_size(@padding),
@@ -125,7 +125,7 @@ defmodule DgsWeb.Components.TableContent do
       <h5
         :if={@title}
         class={["font-semibold text-sm leading-6", @title_class]}
-        id={@title && @id && "#{@id}-title"}
+        id={@id && "#{@id}-title"}
       >
         {@title}
       </h5>

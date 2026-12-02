@@ -244,6 +244,13 @@ defmodule Dgs.Accounts.User do
     end
 
     attribute :confirmed_at, :utc_datetime_usec
+
+    attribute :role, :atom do
+      allow_nil? false
+      public? true
+      default :owner
+      constraints one_of: [:owner, :supervisor]
+    end
   end
 
   identities do
