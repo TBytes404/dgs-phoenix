@@ -7,17 +7,36 @@ defmodule Dgs.People.Agent do
   postgres do
     table "agents"
     repo Dgs.Repo
+
+    references do
+      reference :person, on_delete: :restrict
+      reference :supervisor, on_delete: :restrict
+    end
+
+    custom_indexes do
+      index [:supervisor_id]
+    end
   end
 
   code_interface do
     define :create, action: :create
+    define :update, action: :update
     define :get, action: :read, get_by: [:id]
     define :list, action: :read
   end
 
   actions do
-    default_accept :*
-    defaults [:read, :create]
+    defaults [:read]
+
+    create :create do
+      primary? true
+      accept [:person_id, :supervisor_id]
+    end
+
+    update :update do
+      primary? true
+      accept [:supervisor_id, :active]
+    end
   end
 
   attributes do

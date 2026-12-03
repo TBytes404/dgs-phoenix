@@ -7,17 +7,31 @@ defmodule Dgs.People.Supervisor do
   postgres do
     table "supervisors"
     repo Dgs.Repo
+
+    references do
+      reference :person, on_delete: :restrict
+    end
   end
 
   code_interface do
     define :create, action: :create
+    define :update, action: :update
     define :get, action: :read, get_by: [:id]
     define :list, action: :read
   end
 
   actions do
-    default_accept :*
-    defaults [:read, :create]
+    defaults [:read]
+
+    create :create do
+      primary? true
+      accept [:person_id]
+    end
+
+    update :update do
+      primary? true
+      accept [:active]
+    end
   end
 
   attributes do

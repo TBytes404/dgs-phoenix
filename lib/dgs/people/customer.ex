@@ -7,6 +7,10 @@ defmodule Dgs.People.Customer do
   postgres do
     table "customers"
     repo Dgs.Repo
+
+    references do
+      reference :person, on_delete: :restrict
+    end
   end
 
   code_interface do
@@ -17,11 +21,22 @@ defmodule Dgs.People.Customer do
   end
 
   actions do
-    default_accept :*
-    defaults [:read, :create, :update]
+    defaults [:read]
+
+    create :create do
+      primary? true
+      accept [:person_id]
+    end
+
+    update :update do
+      primary? true
+      accept [:active, :defaulter]
+    end
   end
 
   attributes do
+    uuid_primary_key :id
+
     attribute :reference, :string, public?: true
 
     attribute :active, :boolean do
@@ -38,7 +53,6 @@ defmodule Dgs.People.Customer do
       allow_nil? false
     end
 
-    uuid_primary_key :id
     timestamps()
   end
 
