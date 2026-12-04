@@ -101,7 +101,7 @@ defmodule Dgs.People.Supervisor do
           show_on :create
           resource Dgs.People.Person
           display_field fn person -> "#{person.fullname} · #{person.phone}" end
-          mode :static
+          mode :search
           include_nil "Select a person"
 
           ui do

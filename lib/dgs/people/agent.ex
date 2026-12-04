@@ -39,6 +39,18 @@ defmodule Dgs.People.Agent do
           label "Phone"
         end
 
+        column :supervisor do
+          source {:supervisor, :person}
+          label "Supervisor"
+
+          format fn
+            %{fullname: fullname} -> fullname
+            _ -> nil
+          end
+        end
+
+        column :reference
+
         column :active do
           ui do
             type :badge
@@ -71,9 +83,13 @@ defmodule Dgs.People.Agent do
 
         filter :supervisor_id, :relation do
           resource Dgs.People.Supervisor
-          display_field fn supervisor -> supervisor.person.fullname end
-          search_field :id
-          mode :static
+
+          display_field fn supervisor ->
+            "#{supervisor.person.fullname} · #{supervisor.person.phone}"
+          end
+
+          search_field :fullname
+          mode :search
 
           preload do
             always [:person]
@@ -120,7 +136,7 @@ defmodule Dgs.People.Agent do
           show_on :create
           resource Dgs.People.Person
           display_field fn person -> "#{person.fullname} · #{person.phone}" end
-          mode :static
+          mode :search
           include_nil "Select a person"
 
           ui do
@@ -132,8 +148,12 @@ defmodule Dgs.People.Agent do
         field :supervisor_id, :relation do
           required true
           resource Dgs.People.Supervisor
-          display_field fn supervisor -> supervisor.person.fullname end
-          mode :static
+
+          display_field fn supervisor ->
+            "#{supervisor.person.fullname} · #{supervisor.person.phone}"
+          end
+
+          mode :search
           include_nil "Select a supervisor"
 
           load fn query, _state ->
@@ -142,6 +162,13 @@ defmodule Dgs.People.Agent do
 
           ui do
             label "Supervisor"
+          end
+        end
+
+        field :reference do
+          ui do
+            label "Reference"
+            placeholder "e.g. A-0001"
           end
         end
 
@@ -175,17 +202,19 @@ defmodule Dgs.People.Agent do
 
     create :create do
       primary? true
-      accept [:person_id, :supervisor_id]
+      accept [:person_id, :supervisor_id, :reference]
     end
 
     update :update do
       primary? true
-      accept [:supervisor_id, :active]
+      accept [:supervisor_id, :active, :reference]
     end
   end
 
   attributes do
     uuid_primary_key :id
+
+    attribute :reference, :string, public?: true
 
     attribute :active, :boolean do
       public? true

@@ -146,7 +146,7 @@ defmodule DgsWeb.AdminTest do
           aadhaar_last4: "2222"
         })
 
-      customer = Ash.create!(Customer, %{person_id: customer_person.id, reference: "C-9001"})
+      customer = Ash.create!(Customer, %{person_id: customer_person.id})
 
       agent_person =
         create_person(%{
@@ -158,20 +158,20 @@ defmodule DgsWeb.AdminTest do
       agent =
         Ash.create!(Agent, %{
           person_id: agent_person.id,
-          supervisor_id: supervisor.id
+          supervisor_id: supervisor.id,
+          reference: "A-9001"
         })
 
       %{supervisor: supervisor, customer: customer, agent: agent}
     end
 
-    test "customers index lists the person and reference", %{conn: conn} do
+    test "customers index lists the person", %{conn: conn} do
       {conn, _user} = log_in_owner(conn)
 
       {:ok, view, _html} = live(conn, ~p"/admin/customers")
       html = render_async(view)
 
       assert html =~ "Kabir Rao"
-      assert html =~ "C-9001"
     end
 
     test "supervisors index lists the person", %{conn: conn} do
@@ -182,12 +182,15 @@ defmodule DgsWeb.AdminTest do
       assert render_async(view) =~ "Meera Iyer"
     end
 
-    test "agents index lists the person", %{conn: conn} do
+    test "agents index lists the person, supervisor, and reference", %{conn: conn} do
       {conn, _user} = log_in_owner(conn)
 
       {:ok, view, _html} = live(conn, ~p"/admin/agents")
+      render_async(view)
 
-      assert render_async(view) =~ "Isha Nair"
+      assert has_element?(view, "#agents_agents_stream", "Isha Nair")
+      assert has_element?(view, "#agents_agents_stream", "Meera Iyer")
+      assert has_element?(view, "#agents_agents_stream", "A-9001")
     end
 
     test "unknown slugs fall back to the overview", %{conn: conn} do
@@ -211,16 +214,12 @@ defmodule DgsWeb.AdminTest do
       view
       |> element("#customer_form-form")
       |> render_submit(%{
-        "form" => %{"person_id" => person.id, "reference" => "C-7777"}
+        "form" => %{"person_id" => person.id}
       })
 
       assert_redirect(view, ~p"/admin/customers")
 
-      assert [%Customer{reference: "C-7777", person_id: person_id}] =
-               Ash.read!(Customer)
-               |> Enum.filter(&(&1.reference == "C-7777"))
-
-      assert person_id == person.id
+      assert Enum.any?(Ash.read!(Customer), &(&1.person_id == person.id))
     end
 
     test "agent form offers supervisors", %{conn: conn, supervisor: supervisor} do
@@ -232,7 +231,35 @@ defmodule DgsWeb.AdminTest do
       assert html =~ "Meera Iyer"
       assert html =~ "Select a supervisor"
       assert html =~ "Select a person"
+      assert html =~ "Reference"
       assert supervisor.person_id
+    end
+
+    test "agent form creates the role with a reference", %{conn: conn, supervisor: supervisor} do
+      person =
+        create_person(%{fullname: "Rhea Kapoor", phone: "9000000030", aadhaar_last4: "5555"})
+
+      {conn, _user} = log_in_owner(conn)
+
+      {:ok, view, _html} = live(conn, ~p"/admin/agents/new")
+      render_async(view)
+
+      view
+      |> element("#agent_form-form")
+      |> render_submit(%{
+        "form" => %{
+          "person_id" => person.id,
+          "supervisor_id" => supervisor.id,
+          "reference" => "A-7777"
+        }
+      })
+
+      assert_redirect(view, ~p"/admin/agents")
+
+      assert Enum.any?(
+               Ash.read!(Agent),
+               &(&1.person_id == person.id and &1.reference == "A-7777")
+             )
     end
   end
 end

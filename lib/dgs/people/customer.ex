@@ -34,8 +34,6 @@ defmodule Dgs.People.Customer do
           label "Phone"
         end
 
-        column :reference
-
         column :active do
           ui do
             type :badge
@@ -102,19 +100,12 @@ defmodule Dgs.People.Customer do
           show_on :create
           resource Dgs.People.Person
           display_field fn person -> "#{person.fullname} · #{person.phone}" end
-          mode :static
+          mode :search
           include_nil "Select a person"
 
           ui do
             label "Person"
             description "Create the person first, then attach the customer role here."
-          end
-        end
-
-        field :reference do
-          ui do
-            label "Reference"
-            placeholder "e.g. C-0001"
           end
         end
 
@@ -148,19 +139,17 @@ defmodule Dgs.People.Customer do
 
     create :create do
       primary? true
-      accept [:person_id, :reference]
+      accept [:person_id]
     end
 
     update :update do
       primary? true
-      accept [:active, :defaulter, :reference]
+      accept [:active, :defaulter]
     end
   end
 
   attributes do
     uuid_primary_key :id
-
-    attribute :reference, :string, public?: true
 
     attribute :active, :boolean do
       public? true

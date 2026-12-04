@@ -31,9 +31,9 @@ seed_person = fn phone, attrs ->
   end
 end
 
-seed_customer = fn person, reference ->
+seed_customer = fn person ->
   case Ash.read_one(Ash.Query.filter(Customer, person_id: person.id), authorize?: false) do
-    {:ok, nil} -> Ash.Seed.seed!(Customer, %{person_id: person.id, reference: reference})
+    {:ok, nil} -> Ash.Seed.seed!(Customer, %{person_id: person.id})
     {:ok, customer} -> customer
   end
 end
@@ -45,10 +45,14 @@ seed_supervisor = fn person ->
   end
 end
 
-seed_agent = fn person, supervisor ->
+seed_agent = fn person, supervisor, reference ->
   case Ash.read_one(Ash.Query.filter(Agent, person_id: person.id), authorize?: false) do
     {:ok, nil} ->
-      Ash.Seed.seed!(Agent, %{person_id: person.id, supervisor_id: supervisor.id})
+      Ash.Seed.seed!(Agent, %{
+        person_id: person.id,
+        supervisor_id: supervisor.id,
+        reference: reference
+      })
 
     {:ok, agent} ->
       agent
@@ -85,14 +89,14 @@ agent_person =
     aadhaar_last4: "9012"
   })
 
-customer = seed_customer.(customer_person, "C-0001")
+customer = seed_customer.(customer_person)
 supervisor = seed_supervisor.(supervisor_person)
-_agent = seed_agent.(agent_person, supervisor)
+agent = seed_agent.(agent_person, supervisor, "A-0001")
 
 IO.puts("""
 Seeded:
   owner       #{owner.email} / owner12345
-  customer    #{customer_person.fullname} (#{customer.reference})
+  customer    #{customer_person.fullname}
   supervisor  #{supervisor_person.fullname}
-  agent       #{agent_person.fullname}
+  agent       #{agent_person.fullname} (#{agent.reference})
 """)
