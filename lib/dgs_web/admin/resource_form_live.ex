@@ -102,7 +102,7 @@ defmodule DgsWeb.Admin.ResourceFormLive do
         </.link>
       </:actions>
 
-      <div class="mx-auto w-full max-w-3xl rounded-2xl border border-base-300 bg-base-100 p-4 shadow-sm sm:p-6">
+      <div class="gervaz-surface mx-auto w-full max-w-3xl rounded-2xl border border-base-300 bg-base-100 p-4 shadow-sm sm:p-6">
         <.live_component
           module={MishkaGervaz.Form.Web.Live}
           id={@form_id}

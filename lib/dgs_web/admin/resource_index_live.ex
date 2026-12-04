@@ -59,7 +59,7 @@ defmodule DgsWeb.Admin.ResourceIndexLive do
         </.link>
       </:actions>
 
-      <div class="rounded-2xl border border-base-300 bg-base-100 p-3 shadow-sm sm:p-4">
+      <div class="gervaz-surface rounded-2xl border border-base-300 bg-base-100 p-3 shadow-sm sm:p-4">
         <.live_component
           module={MishkaGervaz.Table.Web.Live}
           id={@table_id}

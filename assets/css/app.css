@@ -4,6 +4,7 @@
 @import "tailwindcss" source(none);
 @import "phoenix-colocated/dgs/colocated.css";
 @import "../vendor/mishka_chelekom.css";
+@import "./gervaz-dark.css";
 
 @source "../css";
 @source "../js";

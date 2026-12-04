@@ -1,0 +1,166 @@
+/* ---- Gervaz dark-mode surface overrides ---- */
+/* MishkaGervaz ships a fixed warm-light palette, so remap its hard-coded
+   neutral and accent colours when the app is in dark mode. */
+[data-theme="dark"] .gervaz-surface [class~="[&::-webkit-scrollbar-thumb:hover]:bg-[#bdbab1]"]::-webkit-scrollbar-thumb:hover { background-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="[&::-webkit-scrollbar-thumb]:bg-[#d5d3cb]"]::-webkit-scrollbar-thumb { background-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="[&_button]:text-[#5c5a54]"] button { color: color-mix(in oklab, var(--color-base-content) 75%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="[&_label]:text-[#8a877f]"] label { color: color-mix(in oklab, var(--color-base-content) 60%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="[&_span]:text-[#5c5a54]"] span { color: color-mix(in oklab, var(--color-base-content) 75%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="accent-[#5b57d6]"] { accent-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#17161a]"] { background-color: var(--color-neutral); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#17161a]/40"] { background-color: color-mix(in oklab, #000 40%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#1f9d6b]"] { background-color: var(--color-success); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#5b57d6]"] { background-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#6d69e6]"] { background-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#a5691a]"] { background-color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#b3445c]"] { background-color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#c0392b]"] { background-color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#c3c0b8]"] { background-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#c8546d]"] { background-color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#dcdad2]"] { background-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#e0a23a]"] { background-color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#e0ded7]"] { background-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#eaf1fb]"] { background-color: color-mix(in oklab, var(--color-info) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#eaf6ee]"] { background-color: color-mix(in oklab, var(--color-success) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#edf7f1]"] { background-color: color-mix(in oklab, var(--color-success) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#eef1fc]"] { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#efeee9]"] { background-color: var(--color-base-200); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#f0efea]"] { background-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#f2f1ec]"] { background-color: var(--color-base-200); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#f2f1fc]"] { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#f4f3ee]"] { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#f4f3ef]"] { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#f6f5f2]"] { background-color: var(--color-base-200); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#f7f6fd]"] { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#faf9f6]"] { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#fbe9e7]"] { background-color: color-mix(in oklab, var(--color-error) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#fbeef1]"] { background-color: color-mix(in oklab, var(--color-error) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#fbf1df]"] { background-color: color-mix(in oklab, var(--color-warning) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#fbfbf9]"] { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#fbfbfa]"] { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#fdf3dc]"] { background-color: color-mix(in oklab, var(--color-warning) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#fdf3f1]"] { background-color: color-mix(in oklab, var(--color-error) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-[#fff1c2]"] { background-color: color-mix(in oklab, var(--color-warning) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-white"] { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="bg-white/70"] { background-color: color-mix(in oklab, var(--color-base-100) 70%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="bg-white/85"] { background-color: color-mix(in oklab, var(--color-base-100) 85%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#5b57d6]"] { border-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#c2bfb6]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#cfe6d8]"] { border-color: color-mix(in oklab, var(--color-success) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#cfe8da]"] { border-color: color-mix(in oklab, var(--color-success) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#cfe8dd]"] { border-color: color-mix(in oklab, var(--color-success) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#d6e3f5]"] { border-color: color-mix(in oklab, var(--color-info) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#d9d7d0]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#d9dcf5]"] { border-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#dcdad2]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#dcdbf5]"] { border-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#e0ded7]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#e2e0d9]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#e4e2f7]"] { border-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#e5484d]"] { border-color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#e6e4de]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#ecebe6]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#f0dcd8]"] { border-color: color-mix(in oklab, var(--color-error) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#f0e2c4]"] { border-color: color-mix(in oklab, var(--color-warning) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#f0efea]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="border-[#f4f3ee]"] { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="data-[active]:bg-[#f7f6f3]"]:where([data-active]) { background-color: var(--color-base-200); }
+[data-theme="dark"] .gervaz-surface [class~="data-[copied]:text-[#177a53]"]:where([data-copied]) { color: var(--color-success); }
+[data-theme="dark"] .gervaz-surface [class~="disabled:bg-[#f6f5f2]"]:disabled { background-color: var(--color-base-200); }
+[data-theme="dark"] .gervaz-surface [class~="disabled:text-[#c3c0b8]"]:disabled { color: color-mix(in oklab, var(--color-base-content) 30%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="disabled:text-[#d4d2cb]"]:disabled { color: color-mix(in oklab, var(--color-base-content) 20%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="divide-[#f4f3ee]"] > :not(:last-child) { border-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="file:bg-[#f2f1fc]"]::file-selector-button { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="file:border-[#dcdbf5]"]::file-selector-button { border-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="file:text-[#4f4bcc]"]::file-selector-button { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="focus-visible:outline-[#5b57d6]"]:focus-visible { outline-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="focus:bg-white"]:focus { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="focus:border-[#8b87ea]"]:focus { border-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="focus:border-[#c3c1f0]"]:focus { border-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="has-checked:bg-[#f6f5fe]"]:has(:checked) { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="has-checked:bg-white"]:has(:checked) { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="has-checked:border-[#5b57d6]"]:has(:checked) { border-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="has-focus-visible:border-[#5b57d6]"]:has(:focus-visible) { border-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="has-focus-visible:ring-[#c3c1f0]"]:has(:focus-visible) { --tw-ring-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#8a5a00]"]:hover { background-color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#9c3a50]"]:hover { background-color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#dcefe4]"]:hover { background-color: color-mix(in oklab, var(--color-success) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#e4e2f7]"]:hover { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#e9e7e1]"]:hover { background-color: var(--color-base-300); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#e9e7fb]"]:hover { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#eefaf2]"]:hover { background-color: color-mix(in oklab, var(--color-success) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#f2f1ec]"]:hover { background-color: var(--color-base-200); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#f2f1fc]"]:hover { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#f6f5f2]"]:hover { background-color: var(--color-base-200); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#f7f6f3]"]:hover { background-color: var(--color-base-200); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#f7f6fd]"]:hover { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#faf9f6]"]:hover { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#fbe9e7]"]:hover { background-color: color-mix(in oklab, var(--color-error) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:bg-[#fdf4f3]"]:hover { background-color: color-mix(in oklab, var(--color-error) 15%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:border-[#5b57d6]"]:hover { border-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="hover:border-[#c3c1f0]"]:hover { border-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:border-[#dcdbf5]"]:hover { border-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:border-[#f3ddd9]"]:hover { border-color: color-mix(in oklab, var(--color-error) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:file:bg-[#e9e7fb]"]:hover::file-selector-button { background-color: color-mix(in oklab, var(--color-primary) 16%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:text-[#1b1a18]"]:hover { color: var(--color-base-content); }
+[data-theme="dark"] .gervaz-surface [class~="hover:text-[#3a382f]"]:hover { color: color-mix(in oklab, var(--color-base-content) 90%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:text-[#3a3f8f]"]:hover { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="hover:text-[#4f4bcc]"]:hover { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="hover:text-[#5c5a54]"]:hover { color: color-mix(in oklab, var(--color-base-content) 75%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:text-[#8a877f]"]:hover { color: color-mix(in oklab, var(--color-base-content) 60%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="hover:text-[#c0392b]"]:hover { color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="hover:text-[#e6b422]"]:hover { color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="in-data-[role=gervaz-panel-body]:after:bg-white"]::after { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="in-data-[role=gervaz-panel-body]:before:bg-white"]::before { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="in-data-[role=gervaz-panel-body]:bg-white"] { background-color: var(--color-base-100); }
+[data-theme="dark"] .gervaz-surface [class~="in-data-[role=gervaz-panel-body]:border-[#f0efea]"] { border-color: var(--color-base-300); }
+@media (max-width: 979.98px) {
+  [data-theme="dark"] .gervaz-surface [class~="max-[980px]:bg-[#faf9f6]"] { background-color: var(--color-base-100); }
+}
+@media (max-width: 979.98px) {
+  [data-theme="dark"] .gervaz-surface [class~="max-[980px]:bg-white"] { background-color: var(--color-base-100); }
+}
+@media (max-width: 979.98px) {
+  [data-theme="dark"] .gervaz-surface [class~="max-[980px]:border-[#ecebe6]"] { border-color: var(--color-base-300); }
+}
+[data-theme="dark"] .gervaz-surface .peer:checked ~ [class~="peer-checked:border-[#5b57d6]"] { border-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface .peer:checked ~ [class~="peer-checked:text-[#1b1a18]"] { color: var(--color-base-content); }
+[data-theme="dark"] .gervaz-surface [class~="placeholder:text-[#a8a5a0]"]::placeholder { color: color-mix(in oklab, var(--color-base-content) 45%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="ring-[#5b57d6]"] { --tw-ring-color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="ring-[#c3c1f0]"] { --tw-ring-color: color-mix(in oklab, var(--color-primary) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="ring-[#e6b422]"] { --tw-ring-color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="ring-[#f0dcd8]"] { --tw-ring-color: color-mix(in oklab, var(--color-error) 32%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#11593c]"] { color: var(--color-success); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#17161a]"] { color: var(--color-base-content); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#177a53]"] { color: var(--color-success); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#1b1a18]"] { color: var(--color-base-content); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#3a382f]"] { color: color-mix(in oklab, var(--color-base-content) 90%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#3a3f8f]"] { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#3a6cb5]"] { color: var(--color-info); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#4f4bcc]"] { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#4fd39f]"] { color: var(--color-success); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#5b57d6]"] { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#5c5a54]"] { color: color-mix(in oklab, var(--color-base-content) 75%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#6d6a63]"] { color: color-mix(in oklab, var(--color-base-content) 75%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#6d6a99]"] { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#6f6d68]"] { color: color-mix(in oklab, var(--color-base-content) 75%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#7a4d13]"] { color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#8a5a00]"] { color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#8a877f]"] { color: color-mix(in oklab, var(--color-base-content) 60%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#8a87d8]"] { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#8f2c21]"] { color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#a23a52]"] { color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#a5691a]"] { color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#a5a1ff]"] { color: var(--color-primary); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#a8a5a0]"] { color: color-mix(in oklab, var(--color-base-content) 45%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#b3433a]"] { color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#bcb9b2]"] { color: color-mix(in oklab, var(--color-base-content) 30%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#c0392b]"] { color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#c0473d]"] { color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#c3c0b8]"] { color: color-mix(in oklab, var(--color-base-content) 30%, transparent); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#e5484d]"] { color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#e6b422]"] { color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#f08aa0]"] { color: var(--color-error); }
+[data-theme="dark"] .gervaz-surface [class~="text-[#f0b453]"] { color: var(--color-warning); }
+[data-theme="dark"] .gervaz-surface [class~="min-[980px]:bg-[linear-gradient(#fff,#fff)]"] { background-image: linear-gradient(var(--color-base-100), var(--color-base-100)); }
+[data-theme="dark"] .gervaz-surface [class~="min-[980px]:before:bg-[linear-gradient(#fff,#fff)]"]::before { background-image: linear-gradient(var(--color-base-100), var(--color-base-100)); }
