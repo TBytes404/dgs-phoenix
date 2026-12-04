@@ -39,6 +39,21 @@ defmodule DgsWeb.Router do
     end
   end
 
+  scope "/admin", DgsWeb.Admin do
+    pipe_through :browser
+
+    ash_authentication_live_session :admin_routes,
+      on_mount: [
+        {DgsWeb.LiveUserAuth, :live_user_required},
+        {DgsWeb.LiveUserAuth, :require_owner}
+      ] do
+      live "/", DashboardLive, :index
+      live "/:resource/new", ResourceFormLive, :new
+      live "/:resource/:id/edit", ResourceFormLive, :edit
+      live "/:resource", ResourceIndexLive, :index
+    end
+  end
+
   scope "/", DgsWeb do
     pipe_through :browser
 
@@ -49,8 +64,7 @@ defmodule DgsWeb.Router do
       overrides: [DgsWeb.AuthOverrides, AshAuthentication.Phoenix.Overrides.Default]
 
     # Remove these if you'd like to use your own authentication views
-    sign_in_route register_path: "/register",
-                  reset_path: "/reset",
+    sign_in_route reset_path: "/reset",
                   auth_routes_prefix: "/auth",
                   on_mount: [{DgsWeb.LiveUserAuth, :live_no_user}],
                   overrides: [DgsWeb.AuthOverrides, AshAuthentication.Phoenix.Overrides.Default]
@@ -59,16 +73,11 @@ defmodule DgsWeb.Router do
     reset_route auth_routes_prefix: "/auth",
                 overrides: [DgsWeb.AuthOverrides, AshAuthentication.Phoenix.Overrides.Default]
 
-    # Remove this if you do not use the confirmation strategy
+    # Kept so owner accounts created by the release task can be confirmed.
+    # There is no public registration route, so this cannot be self-served.
     confirm_route Dgs.Accounts.User, :confirm_new_user,
       auth_routes_prefix: "/auth",
       overrides: [DgsWeb.AuthOverrides, AshAuthentication.Phoenix.Overrides.Default]
-
-    # Remove this if you do not use the magic link strategy.
-    magic_sign_in_route(Dgs.Accounts.User, :magic_link,
-      auth_routes_prefix: "/auth",
-      overrides: [DgsWeb.AuthOverrides, AshAuthentication.Phoenix.Overrides.Default]
-    )
   end
 
   # Other scopes may use custom stacks.
@@ -102,10 +111,10 @@ defmodule DgsWeb.Router do
   if Application.compile_env(:dgs, :dev_routes) do
     import AshAdmin.Router
 
-    scope "/admin" do
+    scope "/dev" do
       pipe_through :browser
 
-      ash_admin "/"
+      ash_admin "/ash"
     end
   end
 end

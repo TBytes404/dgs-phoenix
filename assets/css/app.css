@@ -8,6 +8,8 @@
 @source "../css";
 @source "../js";
 @source "../../lib/dgs_web";
+@source "../../lib/dgs";
+@source "../../deps/mishka_gervaz/lib";
 /* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
 @source "../../_build/dev/phoenix-colocated/dgs/*/";
 

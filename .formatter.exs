@@ -12,7 +12,8 @@
     :ecto,
     :ecto_sql,
     :phoenix,
-    :ash_archival
+    :ash_archival,
+    :mishka_gervaz
   ],
   subdirectories: ["priv/*/migrations"],
   plugins: [Spark.Formatter, Phoenix.LiveView.HTMLFormatter],

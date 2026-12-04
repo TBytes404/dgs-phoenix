@@ -35,4 +35,44 @@ defmodule DgsWeb.ConnCase do
     Dgs.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
+
+  @doc """
+  Seeds a confirmed owner and puts their session token on the connection.
+  """
+  def log_in_owner(conn, attrs \\ %{}) do
+    user = create_user(attrs)
+    token = sign_in_token!(user)
+
+    conn =
+      conn
+      |> Plug.Test.init_test_session(%{"user_token" => token})
+      |> Phoenix.Controller.fetch_flash()
+
+    {conn, user}
+  end
+
+  @doc "Seeds a confirmed user with the given role."
+  def create_user(attrs \\ %{}) do
+    email = Map.get(attrs, :email, "owner#{System.unique_integer([:positive])}@dgs.local")
+
+    defaults = %{
+      email: email,
+      hashed_password: Bcrypt.hash_pwd_salt("owner12345"),
+      confirmed_at: DateTime.utc_now(),
+      role: :owner
+    }
+
+    Ash.Seed.seed!(Dgs.Accounts.User, Map.merge(defaults, attrs))
+  end
+
+  defp sign_in_token!(user) do
+    Dgs.Accounts.User
+    |> Ash.Query.for_read(:sign_in_with_password, %{
+      email: to_string(user.email),
+      password: "owner12345"
+    })
+    |> Ash.read_one!(authorize?: false)
+    |> Map.fetch!(:__metadata__)
+    |> Map.fetch!(:token)
+  end
 end

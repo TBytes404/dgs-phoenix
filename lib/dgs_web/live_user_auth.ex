@@ -29,6 +29,16 @@ defmodule DgsWeb.LiveUserAuth do
     end
   end
 
+  def on_mount(:require_owner, _params, _session, socket) do
+    case socket.assigns[:current_user] do
+      %{role: :owner} ->
+        {:cont, socket}
+
+      _ ->
+        {:halt, Phoenix.LiveView.redirect(socket, to: ~p"/")}
+    end
+  end
+
   def on_mount(:live_no_user, _params, _session, socket) do
     if socket.assigns[:current_user] do
       {:halt, Phoenix.LiveView.redirect(socket, to: ~p"/")}

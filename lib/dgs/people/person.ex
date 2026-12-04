@@ -2,7 +2,8 @@ defmodule Dgs.People.Person do
   use Ash.Resource,
     otp_app: :dgs,
     domain: Dgs.People,
-    data_layer: AshPostgres.DataLayer
+    data_layer: AshPostgres.DataLayer,
+    extensions: [MishkaGervaz.Resource]
 
   postgres do
     table "people"
@@ -25,6 +26,151 @@ defmodule Dgs.People.Person do
     custom_indexes do
       index [:phone]
       index [:fullname, :date_of_birth, :aadhaar_last4]
+    end
+  end
+
+  mishka_gervaz do
+    table do
+      identity do
+        name :people
+        route "/admin/people"
+      end
+
+      columns do
+        default_sort inserted_at: :desc
+
+        column :fullname, sortable: true
+        column :phone
+        column :date_of_birth, sortable: true
+        column :address
+
+        column :pincode do
+          label "PIN"
+        end
+
+        column :aadhaar_last4 do
+          label "Aadhaar"
+          format fn value -> "•••• " <> to_string(value) end
+        end
+
+        column :inserted_at, sortable: true
+      end
+
+      filters do
+        filter :search, :text, fields: [:fullname, :phone]
+      end
+
+      row_actions do
+        action :edit, type: :link
+      end
+
+      url_sync do
+        mode :read_only
+        params [:filters, :sort, :page, :search]
+        prefix "people"
+      end
+
+      empty_state message: "No people yet",
+                  icon: "hero-users",
+                  action_label: "Add person",
+                  action_path: "/admin/people/new",
+                  action_icon: "hero-plus"
+    end
+
+    form do
+      identity do
+        name :person_form
+        route "/admin/people"
+      end
+
+      fields do
+        field :fullname do
+          required true
+
+          ui do
+            label "Full name"
+            placeholder "As written on their ID"
+            span 2
+          end
+        end
+
+        field :phone do
+          required true
+
+          ui do
+            label "Phone"
+            placeholder "10-digit mobile number"
+          end
+        end
+
+        field :date_of_birth do
+          required true
+          max fn -> Date.utc_today() end
+
+          ui do
+            label "Date of birth"
+            span 2
+          end
+        end
+
+        field :aadhaar_last4 do
+          required true
+
+          ui do
+            label "Aadhaar (last 4)"
+            placeholder "1234"
+            description "Only the last four digits are stored."
+          end
+        end
+
+        field :address, :textarea do
+          ui do
+            label "Address"
+            placeholder "House, street, area"
+            rows 3
+            span 2
+          end
+        end
+
+        field :landmark do
+          ui do
+            label "Landmark"
+            placeholder "Near temple, opposite school…"
+            span 2
+          end
+        end
+
+        field :pincode do
+          ui do
+            label "PIN code"
+            placeholder "6-digit PIN"
+          end
+        end
+      end
+
+      groups do
+        group :identity do
+          fields [:fullname, :phone, :date_of_birth, :aadhaar_last4]
+
+          ui do
+            label "Identity"
+          end
+        end
+
+        group :address do
+          fields [:address, :landmark, :pincode]
+
+          ui do
+            label "Address"
+          end
+        end
+      end
+
+      submit do
+        create label: "Add person"
+        update label: "Save changes"
+        cancel label: "Cancel"
+      end
     end
   end
 

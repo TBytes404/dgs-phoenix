@@ -71,4 +71,30 @@ defmodule Dgs.PeopleTest do
       assert agent.supervisor_id == supervisor.id
     end
   end
+
+  describe "admin UI configuration" do
+    test "every master-data resource declares a table, a form and routes" do
+      resources = [
+        {Person, "/admin/people"},
+        {Customer, "/admin/customers"},
+        {Supervisor, "/admin/supervisors"},
+        {Agent, "/admin/agents"}
+      ]
+
+      for {resource, route} <- resources do
+        table = MishkaGervaz.Resource.Info.Table.config(resource)
+        form = MishkaGervaz.Resource.Info.Form.config(resource)
+
+        assert table.identity.route == route
+        assert table.source.actions.read == :read
+        assert table.source.actions.get == :read
+        assert table.columns.list != []
+
+        assert form.source.actions.create == :create
+        assert form.source.actions.update == :update
+        assert form.source.actions.read == :read
+        assert form.fields.list != []
+      end
+    end
+  end
 end
